@@ -4,9 +4,8 @@ This repository targets public distribution through a GitHub Release tarball and
 
 ## 1. Prepare
 
-1. Replace every `__OWNER__` and `__REPO__` placeholder in `README.md`, `README.en.md`, `package.json`, and `community/awesome-dsh-plugin.yml`.
-2. Confirm the copyright line in `LICENSE`.
-3. Run `pnpm run check`.
+1. Confirm the copyright line in `LICENSE`.
+2. Run `pnpm run check`.
 
 ## 2. Publish the repository
 
