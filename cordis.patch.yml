@@ -1,0 +1,9 @@
+# Bundle layer contributed by dsh-chat-history-cleaner. The installed profile
+# may override this row by id; a profile override replaces this whole config.
+- insert:
+    - id: chat-history-cleaner
+      name: dsh-chat-history-cleaner
+      config:
+        debug: false
+        maxBatch: 200
+        toastMs: 4000

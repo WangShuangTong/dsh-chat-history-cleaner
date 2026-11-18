@@ -1,0 +1,8 @@
+node_modules/
+lib/
+.backup/
+LOCAL-NOTES.md
+*.tgz
+*.log
+*.tsbuildinfo
+.DS_Store

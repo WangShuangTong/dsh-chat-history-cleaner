@@ -1,0 +1,64 @@
+{
+  "name": "dsh-chat-history-cleaner",
+  "version": "0.1.0",
+  "description": "Delete DSH chat history safely: a recoverable trash, per-project cleanup, restore, and permanent purge from the Session menu and Settings.",
+  "license": "MIT",
+  "author": "WangShuangTong",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WangShuangTong/dsh-chat-history-cleaner.git"
+  },
+  "homepage": "https://github.com/WangShuangTong/dsh-chat-history-cleaner#readme",
+  "bugs": {
+    "url": "https://github.com/WangShuangTong/dsh-chat-history-cleaner/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "chat-history",
+    "session-cleanup",
+    "trash"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/*.test.ts\"",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build",
+    "pack": "pnpm pack",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
