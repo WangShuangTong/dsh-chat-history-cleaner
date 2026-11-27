@@ -22,10 +22,10 @@ gh repo edit --add-topic dsh-plugin --add-topic deepseek-harness
 ```sh
 pnpm run check
 pnpm pack
-cp dsh-chat-history-cleaner-0.1.0.tgz dsh-chat-history-cleaner.tgz
-gh release create v0.1.0 dsh-chat-history-cleaner.tgz \
-  --title "dsh-chat-history-cleaner 0.1.0" \
-  --notes "Recoverable DSH chat history cleanup with per-project filtering, restore, and permanent purge."
+cp dsh-chat-history-cleaner-0.1.1.tgz dsh-chat-history-cleaner.tgz
+gh release create v0.1.1 dsh-chat-history-cleaner.tgz \
+  --title "dsh-chat-history-cleaner 0.1.1" \
+  --notes "Title search with a direct open/resume action, plus recoverable per-project cleanup."
 ```
 
 The asset name is deliberately version-free so `latest/download/` keeps working:

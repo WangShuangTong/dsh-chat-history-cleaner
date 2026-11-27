@@ -1,7 +1,7 @@
 {
   "name": "dsh-chat-history-cleaner",
-  "version": "0.1.0",
-  "description": "Delete DSH chat history safely: a recoverable trash, per-project cleanup, restore, and permanent purge from the Session menu and Settings.",
+  "version": "0.1.1",
+  "description": "Find a DSH session by title and resume it, plus delete chat history safely: per-project cleanup, a recoverable trash, restore, and permanent purge.",
   "license": "MIT",
   "author": "WangShuangTong",
   "type": "module",

@@ -10,6 +10,7 @@ import type { TrashEntryView } from '../shared/types.ts'
 import { CHANGED_EVENT, type MutationValue, type OperationResult, type OverviewValue, type SessionRowView } from '../shared/types.ts'
 import { fetchOverview, messageOf, purgeEntries, restoreEntries, trashSessions, ApiError } from './api.ts'
 import { notifyChanged, requestConfirmation, showToast } from './bridge.ts'
+import type { SettingsSectionProps } from './context.ts'
 import { formatBytes, formatCount, formatDateTime, truncate } from './format.ts'
 import { createTranslator, errorForCode, resolveLang, type Translator } from './locales.ts'
 import {
@@ -39,7 +40,7 @@ function scanStatus(row: SessionRowView, t: Translator): string {
 /**
  * Render the whole settings page.
  */
-export function HistoryCleanerSettings() {
+export function HistoryCleanerSettings({ openSession, close }: SettingsSectionProps = {}) {
   const lang = resolveLang()
   const t = createTranslator(lang)
   const [overview, setOverview] = useState<OverviewValue | null>(null)
@@ -73,14 +74,15 @@ export function HistoryCleanerSettings() {
   }, [load])
 
   const sessions = overview?.sessions ?? []
+  const searchActive = query.trim() !== ''
   const projects = useMemo(() => projectOptions(sessions), [sessions])
   const projectSessions = useMemo(
     () => project === 'all' ? sessions : sessions.filter(row => projectKeyOf(row) === project),
     [sessions, project],
   )
   const rows = useMemo(
-    () => filterRows(projectSessions, query, filter, sort, lang),
-    [projectSessions, query, filter, sort, lang],
+    () => filterRows(projectSessions, query, searchActive ? 'all' : filter, sort, lang),
+    [projectSessions, query, searchActive, filter, sort, lang],
   )
   const selectedRows = useMemo(
     () => rows.filter(row => selected.has(row.id)),
@@ -215,6 +217,23 @@ export function HistoryCleanerSettings() {
     })
   }
 
+  const openRow = async (row: SessionRowView): Promise<void> => {
+    if (row.blockedReason === 'subagent') {
+      showToast(t('openSubagentBlocked'))
+      return
+    }
+    if (openSession === undefined) {
+      showToast(t('openUnavailable'))
+      return
+    }
+    try {
+      await openSession(row.id, row.archived)
+      close?.()
+    } catch (error) {
+      showToast(t('openFailed', { message: messageOf(error) }))
+    }
+  }
+
   const renderRow = (row: SessionRowView) => {
     const blocked = scanStatus(row, t)
     return (
@@ -232,7 +251,19 @@ export function HistoryCleanerSettings() {
           />
         </div>
         <div className="dsh-hcc-cell dsh-hcc-cell-title" role="cell">
-          <span className="dsh-hcc-title-text" title={row.title}>{row.title}</span>
+          <div className="dsh-hcc-title-line">
+            <span className="dsh-hcc-title-text" title={row.title}>{row.title}</span>
+            <button
+              type="button"
+              className="dsh-hcc-open"
+              disabled={row.blockedReason === 'subagent'}
+              title={row.blockedReason === 'subagent' ? t('openSubagentBlocked') : undefined}
+              aria-label={`${row.archived ? t('restoreAndOpen') : t('openSession')}: ${row.title}`}
+              onClick={() => { void openRow(row) }}
+            >
+              {row.archived ? t('restoreAndOpen') : t('openSession')}
+            </button>
+          </div>
           <span className="dsh-hcc-badges">
             {row.archived && <span className="dsh-hcc-badge dsh-hcc-badge-archived">{t('badgeArchived')}</span>}
             {row.pinned && <span className="dsh-hcc-badge">{t('badgePinned')}</span>}
@@ -301,7 +332,7 @@ export function HistoryCleanerSettings() {
 
       <div className="dsh-hcc-toolbar">
         <input
-          className="dsh-hcc-input"
+          className="dsh-hcc-input dsh-hcc-search-input"
           value={query}
           placeholder={t('searchPlaceholder')}
           aria-label={t('searchPlaceholder')}
@@ -347,7 +378,11 @@ export function HistoryCleanerSettings() {
         </select>
       </div>
 
-      {counts.blocked > 0 && (
+      {searchActive && (
+        <div className="dsh-hcc-search-note" role="status">{t('searchAllStatuses')}</div>
+      )}
+
+      {counts.blocked > 0 && !searchActive && (
         <div className="dsh-hcc-notice" role="status">
           {t('noticeBlocked', { n: formatCount(counts.blocked, lang) })}
         </div>

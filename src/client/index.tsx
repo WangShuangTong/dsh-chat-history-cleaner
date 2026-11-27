@@ -6,6 +6,7 @@
 
 import { CHANGED_EVENT } from '../shared/types.ts'
 import { readInjectedConfig } from './api.ts'
+import { notifyChanged } from './bridge.ts'
 import type { ClientContextLike } from './context.ts'
 import { HistorySectionIcon } from './icons.tsx'
 import { createTranslator, resolveLang } from './locales.ts'
@@ -13,6 +14,7 @@ import { HistoryCleanerMenuItem } from './menu.tsx'
 import { HistoryCleanerOverlay } from './overlay.tsx'
 import { HistoryCleanerSettings } from './settings.tsx'
 import { CSS, STYLE_ELEMENT_ID } from './styles.ts'
+import { resolveWorkspaceBrowser } from './workspace.ts'
 
 /** Browser plugin name shown by diagnostics. */
 export const name = 'dsh-chat-history-cleaner-client'
@@ -61,6 +63,19 @@ export function apply(ctx: ClientContextLike): void {
       id: 'dsh-chat-history-cleaner',
       order: 950,
       label: () => createTranslator(resolveLang())('sectionLabel'),
+      inject: () => ({
+        openSession: async (sessionId: string, archived: boolean): Promise<void> => {
+          const workspace = resolveWorkspaceBrowser(ctx)
+          const t = createTranslator(resolveLang())
+          if (workspace === undefined) throw new Error(t('openUnavailable'))
+          if (archived) {
+            if (workspace.unarchiveSession === undefined) throw new Error(t('openUnavailable'))
+            await workspace.unarchiveSession(sessionId)
+            notifyChanged()
+          }
+          workspace.open(sessionId)
+        },
+      }),
     }, HistoryCleanerSettings))
     ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
       name: 'settings.section.icon',
@@ -75,7 +90,7 @@ export function apply(ctx: ClientContextLike): void {
       window.addEventListener(CHANGED_EVENT, onChanged)
       scope.effect(() => () => window.removeEventListener(CHANGED_EVENT, onChanged), 'dsh-chat-history-cleaner: refresh listener')
     })
-    const marker = { version: '0.1.0', ready: true }
+    const marker = { version: '0.1.1', ready: true }
     ;(globalThis as { __DSH_CHAT_HISTORY_CLEANER_LOADED__?: typeof marker }).__DSH_CHAT_HISTORY_CLEANER_LOADED__ = marker
     ctx.effect(() => () => {
       const target = globalThis as { __DSH_CHAT_HISTORY_CLEANER_LOADED__?: typeof marker }

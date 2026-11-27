@@ -157,6 +157,11 @@ export const CSS = `
   font-size: 12.5px;
   line-height: 1.6;
 }
+.dsh-hcc-search-note {
+  color: var(--dsw-alias-label-secondary, #646a73);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
 .dsh-hcc-input {
   box-sizing: border-box;
   flex: 1 1 220px;
@@ -221,7 +226,25 @@ export const CSS = `
 .dsh-hcc-row-disabled { opacity: 0.62; }
 .dsh-hcc-cell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dsh-hcc-cell-title { display: flex; flex-direction: column; gap: 3px; overflow: hidden; white-space: normal; }
-.dsh-hcc-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.dsh-hcc-title-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dsh-hcc-title-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.dsh-hcc-open {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.14));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #646a73);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.dsh-hcc-open:hover:not(:disabled) {
+  border-color: var(--dsw-alias-brand-primary, #1f2329);
+  color: var(--dsw-alias-brand-primary, #1f2329);
+}
+.dsh-hcc-open:disabled { opacity: 0.45; cursor: default; }
 .dsh-hcc-badges { display: flex; flex-wrap: wrap; gap: 4px; }
 .dsh-hcc-badge {
   display: inline-flex;

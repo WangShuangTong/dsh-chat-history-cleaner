@@ -35,14 +35,16 @@ function row(overrides: Partial<SessionRowView> & { id: string }): SessionRowVie
   }
 }
 
-test('filterRows searches title, cwd, and id, then applies filter and sort', () => {
+test('filterRows searches titles, then applies filter and sort', () => {
   const rows = [
     row({ id: 'a', title: 'Alpha', cwd: 'E:/work/alpha', updatedAt: 3, sizeBytes: 300 }),
     row({ id: 'b', title: 'Beta', cwd: 'E:/work/beta', updatedAt: 2, sizeBytes: 100, archived: true }),
     row({ id: 'c', title: 'Gamma', updatedAt: 1, sizeBytes: 200, deletable: false, blockedReason: 'live' }),
   ]
   assert.deepEqual(filterRows(rows, 'beta', 'all', 'updated', 'en').map(item => item.id), ['b'])
-  assert.deepEqual(filterRows(rows, 'WORK/ALPHA', 'all', 'updated', 'en').map(item => item.id), ['a'])
+  assert.deepEqual(filterRows(rows, 'ALPHA', 'all', 'updated', 'en').map(item => item.id), ['a'])
+  assert.deepEqual(filterRows(rows, 'work/beta', 'all', 'updated', 'en'), [])
+  assert.deepEqual(filterRows(rows, 'c', 'all', 'updated', 'en'), [])
   assert.deepEqual(filterRows(rows, '', 'deletable', 'updated', 'en').map(item => item.id), ['a', 'b'])
   assert.deepEqual(filterRows(rows, '', 'archived', 'updated', 'en').map(item => item.id), ['b'])
   assert.deepEqual(filterRows(rows, '', 'blocked', 'updated', 'en').map(item => item.id), ['c'])

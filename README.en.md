@@ -7,9 +7,10 @@ A DSH plugin that deletes chat history safely: a Session menu action for one con
 ## Features
 
 - **Session menu**: right-click / “…” → **Delete session…** → move to trash.
+- **Find by title and resume**: the Settings → Session history search box matches session titles within the selected project. It includes open, running, and archived sessions; **Open** returns to that conversation, restoring an archived session first when needed.
 - **Settings → Session history**:
   - filter by project (all projects, each project, no project directory);
-  - search, filter by deletable / archived / blocked, sort by updated / size / title;
+  - search by title, filter by deletable / archived / blocked, sort by updated / size / title;
   - select many sessions and move them to trash;
   - restore or permanently delete trash entries, including emptying the trash.
 - **Deletable by default**: open/running sessions appear under “All” or “Blocked”; deleting one explains why instead of opening a confirmation that cannot succeed.
@@ -49,7 +50,8 @@ Then add the absolute directory from the plugin page, or `dsh plugin --profile <
 ## Usage
 
 - **One session**: Session row menu → “Delete session…“ → “Move to trash”.
-- **By project**: Settings → Session history → project dropdown; the list, filter counts, and batch delete are scoped to that project.
+- **Find by title and resume**: Settings → Session history → select a project → type in the title search box; **Open** returns to that session. Search includes open, running, and archived sessions; an archived session is restored before opening.
+- **By project**: the project dropdown scopes the list, filter counts, and batch delete to that project.
 - **Recover or purge**: Settings → Session history → Trash.
 - Sessions still held open by the Desktop Host cannot be deleted; switch away/close them or restart Desktop. Running turns must finish or stop first.
 

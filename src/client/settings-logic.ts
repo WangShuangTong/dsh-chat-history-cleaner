@@ -74,9 +74,9 @@ export function projectOptions(rows: readonly SessionRowView[]): ProjectOption[]
 }
 
 /**
- * Apply the project scope, search query, filter mode, and sort order.
+ * Apply the project scope, title query, filter mode, and sort order.
  * @param rows - authoritative overview rows.
- * @param query - case-insensitive text matched against title, directory, and id.
+ * @param query - case-insensitive text matched against the session title.
  * @param filter - one of the filter modes.
  * @param sort - one of the sort modes.
  * @param lang - locale used for title collation.
@@ -98,7 +98,7 @@ export function filterRows(
     if (filter === 'archived' && !row.archived) return false
     if (filter === 'blocked' && row.deletable) return false
     if (needle === '') return true
-    return [row.title, row.displayTitle, row.cwd ?? '', row.id]
+    return [row.title, row.displayTitle]
       .some(value => value.toLocaleLowerCase().includes(needle))
   })
   return filtered.sort((left, right) => {

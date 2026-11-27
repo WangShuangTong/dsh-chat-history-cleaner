@@ -13,12 +13,26 @@ export interface ClientSlotOptions {
   /** Static label or a locale-following thunk resolved at render time. */
   readonly label?: string | (() => string)
   readonly locale?: string
+  /** Services and callbacks merged into the component's injected props. */
+  readonly inject?: () => Record<string, unknown>
+}
+
+/** One stored slot registration, read only for its injected face. */
+export interface ClientSlotEntryLike {
+  readonly inject?: (...args: never[]) => Record<string, unknown>
 }
 
 /** Slot registry used by the client half. */
 export interface ClientSlotsLike {
   inject(name: string, register: () => unknown): unknown
   register(options: ClientSlotOptions, component: unknown): unknown
+  entries(name: string): readonly ClientSlotEntryLike[]
+}
+
+/** The workspace browser face used to select an existing conversation. */
+export interface WorkspaceBrowserLike {
+  open(sessionId: string): void
+  unarchiveSession?(sessionId: string): Promise<void>
 }
 
 /** Client Session catalog service (`ctx.sessions`), used only to refresh lists. */
@@ -44,6 +58,8 @@ export interface SessionMenuItemProps {
 /** Props a Settings section registration receives from the shell. */
 export interface SettingsSectionProps {
   readonly close?: () => void
+  /** Injected by the plugin: open an existing conversation (unarchiving first when needed). */
+  readonly openSession?: (sessionId: string, archived: boolean) => Promise<void> | void
 }
 
 /** Props a Settings section icon registration receives. */
